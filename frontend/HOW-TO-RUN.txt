@@ -1,0 +1,24 @@
+MedGrid DMS — Distributor-to-Distributor Stock Exchange Platform
+================================================================
+
+OPTION A: Easy Windows Launch (recommended)
+1. Unzip this folder somewhere (e.g. Desktop).
+2. Make sure Node.js (LTS) is installed from https://nodejs.org/
+3. Double-click "Start-MedGrid.bat".
+   - First time only: it automatically runs "npm install".
+   - Your browser will open http://localhost:5173 automatically.
+
+OPTION B: Manual Terminal Launch (Windows / Mac / Linux)
+1. Open a terminal inside this folder.
+2. Run:
+     npm install
+     npm run dev
+3. Open http://localhost:5173 in your browser.
+
+OPTION C: Share as a Live Website (No Node.js needed to view)
+1. Open https://app.netlify.com/drop in your browser.
+2. Drag and drop the "dist" folder inside this ZIP onto the page.
+3. Send the generated HTTPS link to anyone (also enables phone camera barcode scanning!).
+
+Note: This version uses in-browser state + localStorage (no external database required).
+Use "Reset Demo Data" at the bottom of the left sidebar anytime to restore the initial scenario.

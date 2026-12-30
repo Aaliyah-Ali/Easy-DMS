@@ -1,0 +1,28 @@
+# Render Blueprint for Easy DMS Backend API (Docker -> Supabase PostgreSQL)
+# Frontend deploys separately on Netlify (netlify.toml).
+services:
+  - type: web
+    name: easy-dms-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_JWT_SIGNING_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false # e.g. easy-dms-api.onrender.com
+      - key: DJANGO_CORS_ALLOWED_ORIGINS
+        sync: false # e.g. https://easy-distributor-system-dms.netlify.app
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false # e.g. https://easy-distributor-system-dms.netlify.app
+      - key: DJANGO_FRONTEND_RESET_PASSWORD_URL
+        sync: false # e.g. https://easy-distributor-system-dms.netlify.app/reset-password
+      - key: DJANGO_COOKIE_SAMESITE
+        value: "Lax" # Use "None" only if NOT using Netlify /api/* proxy rewrite
+      - key: DATABASE_URL
+        sync: false # Supabase PostgreSQL Session/Transaction Pooler URI
